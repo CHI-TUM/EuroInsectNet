@@ -1,6 +1,6 @@
 # EuroInsectNet
 
-Code for the paper *EuroInsectNet: A Machine-Learning Classifier for European Insect Calls*. The repository contains the scripts and configurations used to prepare the data, train the models and compute the results. EuroInsectNet recognises 80 European orthopteran and cicada species and three non-target classes (silence, buzz, bird).
+Code for the paper *EuroInsectNet: A Machine-Learning Classifier for European Insect Calls*. The repository contains the scripts and configurations used to prepare the data, train the models and compute the results. EuroInsectNet recognises 80 European orthopteran and cicada species.
 
 The trained model is available at [huggingface.co/HearTheSpecies/InsectNet](https://huggingface.co/HearTheSpecies/InsectNet).
 
