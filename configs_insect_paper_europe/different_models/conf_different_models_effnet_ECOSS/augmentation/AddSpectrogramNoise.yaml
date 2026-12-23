@@ -1,0 +1,11 @@
+id: AddSpectrogramNoise
+_target_: autrainer.augmentations.AugmentationPipeline
+
+generator_seed: 0
+
+pipeline:
+  - AddSpectrogramNoise.AddSpectrogramNoise:
+      noise_path: "/path/to/insects/nas_noise" #"/path/to/insects/noise"
+      spectrogram_type: 96k
+      crop_size: 376
+      p: 0.8 #1.0

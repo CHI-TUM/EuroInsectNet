@@ -1,0 +1,10 @@
+id: SSASTModel-T
+_target_: autrainer.models.SSASTModel
+transfer: MIT/ast-finetuned-audioset-10-10-0.4593
+
+transform:
+  type: raw
+  base:
+    - autrainer.transforms.FeatureExtractor:
+        fe_type: AST
+        fe_transfer: MIT/ast-finetuned-audioset-10-10-0.4593

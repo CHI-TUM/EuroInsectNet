@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv*/
+
+# Environments
+.direnv/
+.devenv/
+
+# Training and Slurm outputs
+/slurms_out*/
+/slurms_insects/
+/outputs/
+/multirun/
+.slurm/

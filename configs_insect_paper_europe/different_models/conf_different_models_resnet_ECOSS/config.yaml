@@ -1,0 +1,69 @@
+defaults:
+  - _autrainer_
+  - _self_
+  # - override /hydra/launcher: submitit_slurm
+
+
+results_dir: /path/to/insect_paper_europe/results/different_models
+experiment_id: cnns_ECOSS_withVal
+iterations: 30
+inference_batch_size: 1
+save_frequency: 10
+progress_bar: false
+
+hydra:
+  sweeper:
+    params:
+      +seed: 1
+      +batch_size: 32 #, 64
+      +learning_rate: 0.001, 0.0001
+      dataset: InsectSetDSBalanced-96k #, InsectSetDSBalanced-96k-norm
+      model: ResNet-50-T
+      optimizer: Adam #, AdamW
+      augmentation: AddSpectrogramNoise, SpecAugment, CustomAugPipeline_woAddSpec, None
+
+# launcher:
+#   name: submitit_slurm
+#   cpus_per_task: 4
+#   gpus_per_node: 1
+#   tasks_per_node: 1
+#   mem_per_cpu: 4000
+#   timeout_min: 23000
+#   exclude: node1,node2,node4
+#   submitit_folder: .slurm/.submitit/%j
+#   additional_parameters:
+#     constraint: gpu
+#     export: ALL    
+
+
+# Andreas example:
+# defaults:
+#   - _autrainer_
+#   - _self_
+#   - override hydra/launcher: submitit_slurm
+
+# results_dir: /path/to/AudioSet/
+# experiment_id: v1.1
+# iterations: 200000
+# training_type: step
+# save_frequency: 20000
+# eval_frequency: 20000
+
+# hydra:
+#   launcher:
+#     cpus_per_task: 4
+#     gpus_per_node: 1
+#     tasks_per_node: 1
+#     mem_per_cpu: 4000
+#     timeout_min: 23000
+#     exclude: node1,node2,node4
+#     submitit_folder: .slurm/.submitit/%j
+#   sweeper:
+#     params:
+#       +seed: 1
+#       +batch_size: 16
+#       +learning_rate: 0.001
+#       dataset: AudioSet-Human,AudioSet-Animals,AudioSet-Music,AudioSet-Natural,AudioSet-Things
+#       model: Cnn10-32k-online
+#       optimizer: Adam
+#       augmentation: SpecAugment

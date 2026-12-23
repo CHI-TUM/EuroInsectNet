@@ -1,0 +1,15 @@
+file_handler:
+  autrainer.datasets.utils.AudioFileHandler:
+    target_sample_rate: 96000
+pipeline:
+  - autrainer.transforms.StereoToMono
+  - autrainer.transforms.PannMel:
+      sample_rate: 96000
+      window_size: 4096
+      hop_size: 1024
+      mel_bins: 64
+      fmin: 50
+      fmax: 48000
+      ref: 1.0
+      amin: 1e-10
+      top_db: null

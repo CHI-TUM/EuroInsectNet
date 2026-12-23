@@ -1,0 +1,20 @@
+# Python 3.11.8. Libraries imported by the scripts in analysis/, processing/, splitting/ and scripts/,
+# pinned to the versions used for the paper.
+Cartopy==0.25.0
+geopandas==1.1.4
+geopy==2.4.1
+librosa==0.10.2.post1
+matplotlib==3.9.2
+networkx==3.3
+numpy==1.26.4
+pandas==2.2.3
+pycountry==26.2.16
+pydub==0.25.1
+PyYAML==6.0.2
+requests==2.32.3
+reverse_geocoder==1.5.1
+scikit-learn==1.5.2
+scipy==1.14.1
+seaborn==0.13.2
+soundfile==0.12.1
+tqdm==4.66.5

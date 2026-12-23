@@ -1,0 +1,23 @@
+defaults:
+  - _autrainer_
+  - _self_
+  # - override /hydra/launcher: submitit_slurm
+
+
+results_dir: /path/to/insect_paper_europe/results/final
+experiment_id: cnn10
+iterations: 30
+inference_batch_size: 1
+save_frequency: 30
+progress_bar: false
+
+hydra:
+  sweeper:
+    params:
+      +seed: 1
+      +batch_size: 32 #, 64
+      +learning_rate: 0.001, 0.0001
+      dataset: InsectSetDSBalanced-96k
+      model: Cnn10-32k-T
+      optimizer: Adam, AdamW
+      augmentation: None, AddSpectrogramNoise, SpecAugment, CustomAugPipeline_woAddSpec

@@ -1,0 +1,68 @@
+id: InsectSetDSBalanced-96k
+_target_: InsectDatasets.InsectNetDSBalanced
+
+threshold: 0.5
+path: /path/to/InsectSet459
+features_subdir: log_mel_96k
+index_column: filename
+
+additional_train_domains:
+  # buzz: /path/to/insect_paper/buzz_samples
+  # bird: /path/to/WABAD
+  # xeno-canto: /path/to/xc_dominik
+  # is459: /path/to/insects_dominik/InsectSet459
+test_paths: null
+
+# target_column: ['Bicolorana bicolor', 'Chorthippus albomarginatus', 'Chorthippus apricarius', 'Chorthippus biguttulus', 'Chorthippus brunneus', 'Chorthippus dorsatus', 'Chorthippus mollis', 'Chrysochraon dispar', 'Conocephalus dorsalis', 'Conocephalus fuscus', 'Euthystira brachyptera', 'Gomphocerippus rufus', 'Gryllotalpa gryllotalpa', 'Gryllus campestris', 'Isophya kraussii', 'Leptophyes punctatissima', 'Nemobius sylvestris', 'Omocestus viridulus', 'Phaneroptera falcata', 'Pholidoptera griseoaptera', 'Platycleis albopunctata', 'Pseudochorthippus montanus', 'Pseudochorthippus parallelus', 'Roeseliana roeselii', 'Ruspolia nitidula', 'Stenobothrus lineatus', 'Stethophyma grossum', 'Tettigonia cantans', 'Tettigonia viridissima']
+# target_column: ['Bicolorana bicolor', 'Chorthippus albomarginatus', 'Chorthippus apricarius', 'Chorthippus biguttulus', 'Chorthippus brunneus', 'Chorthippus dorsatus', 'Chorthippus mollis', 'Chrysochraon dispar', 'Conocephalus dorsalis', 'Conocephalus fuscus', 'Euthystira brachyptera', 'Gomphocerippus rufus', 'Gryllotalpa gryllotalpa', 'Gryllus campestris', 'Isophya kraussii', 'Leptophyes punctatissima', 'Nemobius sylvestris', 'Omocestus viridulus', 'Phaneroptera falcata', 'Pholidoptera griseoaptera', 'Platycleis albopunctata', 'Pseudochorthippus montanus', 'Pseudochorthippus parallelus', 'Roeseliana roeselii', 'Ruspolia nitidula', 'Stenobothrus lineatus', 'Stethophyma grossum', 'Tettigonia cantans', 'Tettigonia viridissima', 'Silence', 'Buzz', 'Bird']
+target_column: [
+    'Arcyptera fusca', 'Cicadetta petryi', 'Pseudochorthippus parallelus', 'Tessellana tessellata', 
+    'Chorthippus apricarius', 'Nemobius sylvestris', 'Tettigettula pygmea', 'Omocestus rufipes', 'Tibicina picta', 
+    'Conocephalus fuscus', 'Euthystira brachyptera', 'Phaneroptera laticerca', 'Tibicina nigronervosa', 'Gryllus bimaculatus', 
+    'Pholidoptera griseoaptera', 'Metrioptera saussuriana', 'Pholidoptera femorata', 'Roeseliana azami', 'Myrmeleotettix maculatus', 
+    'Cicadetta montana', 'Platycleis albopunctata', 'Decticus albifrons', 'Tylopsis lilifolia', 'Chorthippus saulcyi', 'Cicada orni', 
+    'Polysarcus denticauda', 'Bicolorana bicolor', 'Tibicina corsica', 'Eumodicogryllus bordigalensis', 'Omocestus viridulus', 
+    'Tibicina haematodes', 'Pteronemobius heydenii', 'Metrioptera buyssoni', 'Uromenus rugosicollis', 'Omocestus raymondi', 'Ruspolia nitidula', 
+    'Ephippiger diurnus', 'Stenobothrus lineatus', 'Gryllus campestris', 'Metrioptera brachyptera', 'Chorthippus dorsatus', 'Tibicina quadrisignata', 
+    'Euchorthippus declivus', 'Tettigettalna argentata', 'Euchorthippus elegantulus', 'Oecanthus pellucens', 'Tettigonia viridissima', 
+    'Tettigonia cantans', 'Lyristes plebejus', 'Chorthippus jacobsi', 'Phaneroptera nana', 'Rhacocleis annulata', 'Stenobothrus stigmaticus', 
+    'Platycleis sabulosa', 'Chorthippus brunneus', 'Gryllotalpa gryllotalpa', 'Isophya kraussii', 'Leptophyes punctatissima', 'Chorthippus vagans', 
+    'Decticus verrucivorus', 'Cicadetta cerdaniensis', 'Chrysochraon dispar', 'Conocephalus dorsalis', 'Cicadetta cantilatrix', 'Tibicina garricola', 
+    'Cicada barbara', 'Cicadetta brevipennis', 'Cicadatra atra', 'Dimissalna dimissa', 'Stethophyma grossum', 'Phaneroptera falcata', 
+    'Stauroderus scalaris', 'Chorthippus biguttulus', 'Zeuneriana abbreviata', 'Roeseliana roeselii', 'Platycleis intermedia', 'Chorthippus mollis', 
+    'Yersinella raymondii', 'Sorapagus catalaunicus', 'Gomphocerippus rufus', 'Silence', 'Buzz', 'Bird'
+]
+file_type: npy
+file_handler: autrainer.datasets.utils.NumpyFileHandler
+
+criterion: torch.nn.BCEWithLogitsLoss
+metrics:
+  - autrainer.metrics.MLAccuracy
+  - autrainer.metrics.MLF1Micro
+  - autrainer.metrics.MLF1Macro
+  - autrainer.metrics.MLF1Weighted
+tracking_metric: autrainer.metrics.MLF1Macro
+
+transform:
+  type: grayscale
+  base:
+    - autrainer.transforms.Expand:
+        # size: 301
+        # size: 501
+        size: 376
+        method: pad
+        axis: -2
+  train:
+    - autrainer.transforms.RandomCrop:
+        # size: 301
+        # size: 501
+        size: 376
+        method: pad
+        axis: -2
+  dev:
+    - autrainer.transforms.RandomCrop:
+        # size: 301
+        # size: 501
+        size: 376
+        method: pad
+        axis: -2
